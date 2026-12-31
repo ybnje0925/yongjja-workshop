@@ -395,6 +395,7 @@ export default function Workshop({
               </figcaption>
             </figure>
             <div className="links">
+            {!p.live && !p.repo && <span>?? ?? ?? ?</span>}
               {p.live && (
                 <a href={p.live} target="_blank" rel="noreferrer">
                   사이트 열기 ↗
