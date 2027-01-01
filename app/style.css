@@ -691,3 +691,9 @@ textarea {
     animation: none !important;
   }
 }
+.update-control { display:flex; align-items:center; justify-content:flex-end; gap:12px; flex-wrap:wrap; font-family: 'Noto Sans KR Variable',sans-serif; font-size:13px; letter-spacing:0; font-weight:500; }
+.update-control button { border:1px solid #14131150; background:var(--cream); padding:8px 12px; border-radius:4px; }
+.update-control button:hover { border-color:var(--orange); color:#a33614; }
+.update-control button:disabled { opacity:.6; cursor:wait; }
+.update-control [role=status] { max-width:260px; }
+@media(max-width:720px) { footer { gap:16px; align-items:flex-start; flex-direction:column; } .update-control { justify-content:flex-start; } }

@@ -105,8 +105,10 @@ function Owner({
 }
 export default function Workshop({
   authenticated,
+  buildVersion,
 }: {
   authenticated: boolean;
+  buildVersion: string;
 }) {
   const [category, tab] = useState(-1),
     [status, choose] = useState("전체"),
@@ -119,6 +121,26 @@ export default function Workshop({
     [paused, pause] = useState(false),
     [hover, hold] = useState(false);
   const [error, warn] = useState(false);
+  const [updateStatus, setUpdateStatus] = useState("");
+  const [checking, setChecking] = useState(false);
+  async function checkUpdate() {
+    setChecking(true);
+    setUpdateStatus("업데이트를 확인하고 있습니다…");
+    try {
+      const response = await fetch("/api/version", { cache: "no-store" });
+      if (!response.ok) throw new Error("Version request failed");
+      const data = await response.json();
+      if (typeof data.version !== "string" || !data.version) throw new Error("Invalid version");
+      if (data.version !== buildVersion) {
+        setUpdateStatus("새 버전으로 새로고침합니다…");
+        window.location.reload();
+        return;
+      }
+      setUpdateStatus("최신 버전입니다.");
+    } catch {
+      setUpdateStatus("업데이트를 확인하지 못했습니다. 잠시 후 다시 시도해 주세요.");
+    } finally { setChecking(false); }
+  }
   const dialog = useRef<HTMLDialogElement>(null);
   const owner = notes && !preview;
   const visible = filterProjects(projects, category, status, query);
@@ -165,7 +187,7 @@ export default function Workshop({
       <button
         key={p.slug}
         className={
-          p.slug === "bomi-archive" && visible.length === 13
+          p.slug === "home-wallboard" && visible.length === 14
             ? "card last"
             : "card"
         }
@@ -239,7 +261,7 @@ export default function Workshop({
         </div>
         <div className="counters">
           <div>
-            메인 <b>13</b>
+            메인 <b>{projects.filter((p) => !p.lab).length}</b>
             <span /> 영상실 <b>2</b>
           </div>
           최근 동기화 <time>{format(synced)}</time>
@@ -284,7 +306,7 @@ export default function Workshop({
                 onClick={() => tab(i - 1)}
               >
                 {c}
-                {!i && <sup>13</sup>}
+                {!i && <sup>{projects.filter((p) => !p.lab).length}</sup>}
               </button>
             ))}
           </nav>
@@ -353,7 +375,11 @@ export default function Workshop({
         </div>
       </main>
       <footer>
-        YONGJJA WORKSHOP <span>© {synced.slice(0, 4)}</span>
+        <span>YONGJJA WORKSHOP · © {synced.slice(0, 4)}</span>
+        <div className="update-control">
+          <button type="button" disabled={checking} onClick={checkUpdate}>업데이트 확인</button>
+          <span role="status">{updateStatus}</span>
+        </div>
       </footer>
       <dialog
         ref={dialog}

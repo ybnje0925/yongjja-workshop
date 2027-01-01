@@ -336,6 +336,29 @@
       "live": ""
     },
     {
+      "slug": "home-wallboard",
+      "name": "홈보드",
+      "category": 0,
+      "status": "운영 중",
+      "lab": false,
+      "date": "2027-01-01",
+      "description": "태블릿에서 시계와 날씨, 일정과 할 일을 한눈에 볼 수 있는 홈보드입니다. 업데이트 확인 버튼으로 새 버전을 확인합니다.",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "React"
+      ],
+      "ai": [],
+      "recentUpdatesKr": [
+        "업데이트 확인 버튼을 누르면 배포 버전을 비교해 새 버전일 때 새로고침하고 최신이면 안내합니다.",
+        "한 주의 일정을 보드에서 볼 수 있도록 구성했습니다.",
+        "태블릿 화면에 시계와 날씨, 할 일을 모았습니다."
+      ],
+      "preview": "홈보드 · 예시 화면",
+      "repo": "",
+      "live": ""
+    },
+    {
       "slug": "astra-3d-video",
       "name": "astra-3d-video",
       "category": 2,

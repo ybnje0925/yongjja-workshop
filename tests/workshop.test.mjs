@@ -10,12 +10,12 @@ const { projects } = data;
 test("ordered collection and preview assets", () => {
   assert.deepEqual(
     projects.map((p) => p.slug),
-    "skill-lab review-hub financev2 homekeeper foood tennis-jabajwo simonsafe carlog china-trip yotube-extractor naver-blog-studio bible bomi-archive astra-3d-video dream-short".split(
+    "skill-lab review-hub financev2 homekeeper foood tennis-jabajwo simonsafe carlog china-trip yotube-extractor naver-blog-studio bible bomi-archive home-wallboard astra-3d-video dream-short".split(
       " ",
     ),
   );
   projects.forEach((p, i) => {
-    assert.equal(p.lab, i >= 13);
+    assert.equal(p.lab, i >= 14);
     assert.ok(p.name && p.description && p.stack.length && p.preview);
     assert.ok(
       [0, 1, 2].includes(p.category) && statuses.slice(1).includes(p.status),
@@ -36,8 +36,8 @@ test("ordered collection and preview assets", () => {
   });
 });
 test("filters combine and exclude films", () => {
-  assert.equal(filterProjects(projects).length, 13);
-  assert.equal(filterProjects(projects, 0).length, 8);
+  assert.equal(filterProjects(projects).length, 14);
+  assert.equal(filterProjects(projects, 0).length, 9);
   assert.equal(filterProjects(projects, 0, "아카이브")[0].slug, "china-trip");
   for (const term of ["RECHARTS", "명의자", "가계부 엑셀", "financev2"])
     assert.deepEqual(
