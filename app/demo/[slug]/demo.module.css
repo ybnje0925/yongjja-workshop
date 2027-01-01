@@ -1,0 +1,114 @@
+.page {
+  width: min(90%, 800px);
+  margin-inline: auto;
+  padding-block: clamp(24px, 7vw, 75px);
+}
+
+.back {
+  display: inline-block;
+  padding-block: 10px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.kicker {
+  margin: 30px 0 8px;
+  color: var(--light);
+  font-size: 14px;
+}
+
+.title {
+  display: block;
+  margin: 0;
+  font-size: clamp(36px, 7vw, 72px);
+}
+
+.intro {
+  max-width: 38em;
+  margin: 16px 0 30px;
+  line-height: 1.65;
+}
+
+.panel {
+  border: var(--line);
+  border-top: 4px solid var(--orange);
+  background: var(--cream);
+  padding: clamp(18px, 5vw, 40px);
+}
+
+.panel h2 {
+  font-size: 26px;
+  font-weight: 750;
+  margin-bottom: 12px;
+}
+
+.panel h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.panel p {
+  color: var(--light);
+}
+
+.panel button,
+.search input {
+  border: var(--line);
+  padding: 8px 12px;
+  min-height: 44px;
+}
+
+.panel button:hover,
+.panel button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--paper);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.list {
+  margin-top: 16px;
+}
+
+.list li {
+  padding-block: 12px;
+}
+
+.list time {
+  margin-right: 12px;
+}
+
+.list button {
+  margin-top: 8px;
+}
+
+.check,
+.search {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.check {
+  min-height: 44px;
+}
+
+.check input {
+  accent-color: var(--ink);
+}
+
+.search {
+  margin-bottom: 16px;
+}
+
+.search input {
+  flex: 1 1 180px;
+  min-width: 0;
+  max-width: 100%;
+  background: var(--paper);
+}

@@ -12,6 +12,7 @@ import {
   Clapperboard,
 } from "lucide-react";
 import data from "../data/projects.json";
+import { hasProjectDemo } from "../lib/project-demos.mjs";
 const { projects, synced } = data;
 import { categories, statuses, filterProjects } from "../lib/catalog.mjs";
 type Project = (typeof projects)[number];
@@ -425,6 +426,8 @@ export default function Workshop({
                 <a href={p.live} target="_blank" rel="noreferrer">
                   {p.slug === "bible" ? "YouTube Shorts 보기 ↗" : "사이트 열기 ↗"}
                 </a>
+              ) : hasProjectDemo(p.slug) ? (
+                <a href={"/demo/" + p.slug}>공개 데모 열기 →</a>
               ) : (
                 <span>공개 링크 없음</span>
               )}
