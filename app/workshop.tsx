@@ -421,20 +421,12 @@ export default function Workshop({
               </figcaption>
             </figure>
             <div className="links">
-            {!p.live && !p.repo && <span>?? ?? ?? ?</span>}
-              {p.live && (
+              {p.live ? (
                 <a href={p.live} target="_blank" rel="noreferrer">
-                  사이트 열기 ↗
+                  {p.slug === "bible" ? "YouTube Shorts 보기 ↗" : "사이트 열기 ↗"}
                 </a>
-              )}
-              {p.repo && (
-                <a
-                  href={"https://github.com/ybnje0925/" + p.repo}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  GitHub ↗
-                </a>
+              ) : (
+                <span>공개 링크 없음</span>
               )}
             </div>
             <h3>
